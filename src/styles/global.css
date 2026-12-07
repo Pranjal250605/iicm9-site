@@ -424,6 +424,37 @@ a:hover > .photo img, .frost--hover:hover .photo img, .photo:hover img { transfo
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(24px); } }
 
+/* rich event list in the cup pop-up */
+.ev-list { list-style: none; padding: 0; margin: 22px 0; border-top: 1px solid var(--line); }
+.ev-list li { padding: 16px 2px; border-bottom: 1px solid var(--line); animation: cup-in 0.5s var(--ease) both; animation-delay: calc(var(--i) * 50ms + 120ms); }
+.ev__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.ev__top h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.ev__pts { flex: none; font-weight: 700; font-stretch: 75%; font-size: 20px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.ev__about { margin: 6px 0 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.ev__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev__meta span, .ev__meta a { font-size: 12px; padding: 4px 9px; border-radius: 3px; border: 1px solid var(--line); color: var(--glacier); white-space: nowrap; }
+.ev__meta a { border-color: rgba(232, 102, 79, 0.45); color: var(--accent-ink); transition: background 0.3s, color 0.3s; }
+.ev__meta a:hover { background: var(--accent); color: #fff; }
+
+/* rulebook page */
+.rb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+.rb-meta { font-size: 14px; margin-left: 6px; }
+.rb-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.rb-sections a, .rb-cup li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rb-sections a { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); font-weight: 600; transition: border-color 0.3s, transform 0.4s var(--ease); }
+.rb-sections a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.rb-page { flex: none; color: var(--dim); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rb-cups { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.rb-cup { padding: 20px 22px 14px; }
+.rb-cup__head { display: block; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rb-cup__head h3 { margin: 0; font-weight: 800; font-stretch: 70%; text-transform: uppercase; font-size: 26px; line-height: 1; transition: color 0.3s; }
+.rb-cup__head span { display: block; margin-top: 6px; font-size: 13px; color: var(--accent-ink); }
+.rb-cup__head:hover h3 { color: var(--accent-ink); }
+.rb-cup ul { list-style: none; margin: 0; padding: 0; }
+.rb-cup li a { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; transition: color 0.3s, padding 0.4s var(--ease); }
+.rb-cup li:last-child a { border-bottom: 0; }
+.rb-cup li a:hover { color: var(--accent-ink); padding-left: 4px; }
+
 /* ───────────────────────── schedule ───────────────────────── */
 .notice { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-left: 3px solid var(--accent); background: rgba(232, 102, 79, 0.08); color: var(--ink); font-size: 14px; margin: 0 0 28px; }
 .days { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 6px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(14, 26, 52, 0.5); margin-bottom: 28px; }

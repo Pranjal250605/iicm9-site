@@ -291,10 +291,10 @@ export default function Journey() {
           <article className="cup-card frost" key={c.slug}>
             <SnowCap seed={cup + 1} />
             <div className="cup-card__swap">
-              <p className="eyebrow">Cup {String(cup + 1).padStart(2, '0')} of 13 · {c.category}</p>
+              <p className="eyebrow">Cup {String(cup + 1).padStart(2, '0')} of 13 · {c.points} points</p>
               <h3 className="display">{c.name}</h3>
-              <ul>{c.events.map((e, i) => <li key={e}>{e}<span>{String(i + 1).padStart(2, '0')}</span></li>)}</ul>
-              <p className="cup-card__count">{c.events.join(' · ')}</p>
+              <ul>{c.events.map((e, i) => <li key={e.name}>{e.name}<span>{String(i + 1).padStart(2, '0')}</span></li>)}</ul>
+              <p className="cup-card__count">{c.events.map((e) => e.name).join(' · ')}</p>
               <Magnetic to={`/events#${c.slug}`} variant="sm">Event details <Arrow /></Magnetic>
             </div>
           </article>

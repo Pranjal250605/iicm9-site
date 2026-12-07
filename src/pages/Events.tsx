@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { cupCategories, cups, totalEvents } from '../data/cups'
+import { cupCategories, cups, totalEvents, totalPoints } from '../data/cups'
 import CupModal from '../components/CupModal'
 import { PageHero, Reveal, SnowCap } from '../components/ui'
 
@@ -20,7 +20,7 @@ export default function Events() {
       <PageHero
         kicker="Events"
         title="13 Cups"
-        lead={`${totalEvents} events across the performing, literary, visual and lifestyle arts. Select a cup to see its events.`}
+        lead={`${totalEvents} events and ${totalPoints.toLocaleString("en-IN")} General Championship points across 13 cups, as set out in the official rulebook. Select a cup for its events and rules.`}
       />
       <div className="container">
         <div className="filters" role="tablist" aria-label="Filter cups">
@@ -46,11 +46,11 @@ export default function Events() {
                 </span>
                 <h3>{c.name}</h3>
                 <ul>
-                  {c.events.slice(0, 3).map((e) => <li key={e}>{e}</li>)}
+                  {c.events.slice(0, 3).map((e) => <li key={e.name}>{e.name}</li>)}
                   {c.events.length > 3 && <li>+{c.events.length - 3} more</li>}
                 </ul>
                 <span className="cup-tile__foot">
-                  <span>{c.events.length} events</span>
+                  <span>{c.events.length} events · {c.points} pts</span>
                   <span className="plus" aria-hidden>+</span>
                 </span>
               </button>

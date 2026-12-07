@@ -30,3 +30,6 @@ dist-ssr
 blender/preview_*.png
 blender/huts/
 blender/*.blend1
+
+# docker image exports for handoff
+release/

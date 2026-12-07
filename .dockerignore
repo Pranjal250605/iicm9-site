@@ -1,0 +1,10 @@
+node_modules
+dist
+release
+blender
+.git
+.vercel
+.vercelignore
+vercel.json
+*.log
+.DS_Store

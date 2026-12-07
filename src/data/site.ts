@@ -7,8 +7,9 @@ export const site = {
   datesShort: '25–29 DEC 2026',
   startsAt: '2026-12-25T09:00:00+05:30',
   email: 'iicm9.0@iitmandi.ac.in',
-  // Rulebook isn't published yet. Set a URL here and every "Rulebook" link goes live.
-  rulebookUrl: '' as string,
+  // Official rulebook PDF (compressed copy of the 111-page rulebook). Event pop-ups deep-link into it with #page=N.
+  rulebookUrl: '/docs/IICM-9.0-Rulebook.pdf',
+  rulebookUpdated: 'December 2026',
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/interiit_culturals/' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/inter-iit-culturals/' },
@@ -19,7 +20,7 @@ export const site = {
 
 export const stats = [
   { value: 23, suffix: '', label: 'IITs' },
-  { value: 49, suffix: '', label: 'Events across 13 cups' },
+  { value: 50, suffix: '', label: 'Events across 13 cups' },
   { value: 5, suffix: 'K+', label: 'Expected footfall' },
   { value: 5, suffix: '', label: 'Days, 25–29 December' },
 ]

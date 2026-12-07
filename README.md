@@ -15,10 +15,10 @@ Everything visitors read lives in `src/data/`:
 
 | File | What it holds |
 |---|---|
-| `site.ts` | dates, email, socials, fee, about copy, convener's message, contacts, **`rulebookUrl`** (set it and every Rulebook link goes live) |
+| `site.ts` | dates, email, socials, fee, about copy, convener's message, contacts, **`rulebookUrl`** (the hosted rulebook PDF) |
 | `team.ts` | committees + members. Replace `Name TBA` placeholders; drop square photos in `public/images/team/` and set `photo` |
 | `schedule.ts` | Day 0–4 slots. Replace `TBA` time/venue as the plan locks |
-| `cups.ts` | the 13 cups, taglines, events (order = cabins on the 3D street) |
+| `cups.ts` | the 13 cups and 50 events from the rulebook: points, team limits, rulebook pages (order = cabins on the 3D street) |
 | `sponsors.ts` | 9.0 partner slots: fill `name` / `logo` when confirmed |
 | `venues.ts`, `nights.ts` | venue and pro-night cards |
 
@@ -36,6 +36,30 @@ Their timing along the scroll is `CAM_PROGRESS` in `src/journey/store.ts`.
 
 Images in `public/images/` were extracted from the proposal + sponsor brochure with `scripts/extract-assets.mjs`.
 
-## Deploy
+## Docker (self-hosting)
+
+```bash
+docker compose up -d --build     # → http://localhost:8080
+```
+
+Multi-stage build: Node builds the static site, unprivileged nginx serves it on port 8080 (SPA routing,
+caching and security headers in `docker/nginx.conf`, health check at `/healthz`).
+Hosting instructions for the institute's IT team are in [DEPLOY.md](DEPLOY.md).
+
+To export a ready-to-load image for an x86 server:
+
+```bash
+docker buildx build --platform linux/amd64 -t iicm9-site:<version> --load .
+docker save iicm9-site:<version> | gzip > release/iicm9-site-<version>-linux-amd64.tar.gz
+```
+
+## Rulebook
+
+`public/docs/IICM-9.0-Rulebook.pdf` is a compressed copy of the official rulebook (Ghostscript `/ebook`).
+Event data in `src/data/cups.ts` (points, team limits, rulebook page numbers) comes from it; the event pop-ups
+and the Rulebook page deep-link into the PDF with `#page=N`. When the rulebook changes, replace the PDF and
+update `cups.ts`.
+
+## Deploy (Vercel)
 
 Static site. `vercel.json` handles SPA routes. `npx vercel` (after `vercel login`) or drag `dist/` into any static host.
