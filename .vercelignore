@@ -1,4 +1,5 @@
 blender
 node_modules
 dist
+release
 .DS_Store
