@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, site } from '../data/site'
 import NavLights from './NavLights'
-import { SnowCap } from './ui'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -44,16 +43,15 @@ export default function Nav() {
     const b = wrap.getBoundingClientRect()
     pill.style.opacity = '1'
     pill.style.width = `${a.width}px`
-    pill.style.transform = `translateX(${a.left - b.left}px)`
+    pill.style.transform = `translateX(${a.left - b.left - wrap.clientLeft}px)`
   }
 
   return (
     <>
       <nav className={`nav ${hidden && !open ? 'is-hidden' : ''} ${solid ? 'is-solid' : ''}`} aria-label="Primary">
-        <SnowCap seed={6} />
         <NavLights />
         <Link to="/" className="nav__brand" aria-label="IICM 9.0 home">
-          <span className="nav__logo"><img src="/images/iit-mandi-logo.png" alt="" width="34" height="34" /></span>
+          <span className="nav__logo"><img src="/images/iicm9-crest-192.png" alt="" width="44" height="44" /></span>
           <span className="nav__name">IICM 9.0<small>IIT MANDI · {site.datesShort}</small></span>
         </Link>
         <div className="nav__links" ref={linksRef} onMouseLeave={() => movePill(null)}>
