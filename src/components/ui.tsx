@@ -18,39 +18,6 @@ export function Snowflake({ className, style }: { className?: string; style?: CS
   )
 }
 
-/** Lumpy snow drift that sits on a card's top edge and "accumulates" on hover (parent must be :hover target). */
-export function SnowCap({ seed = 1 }: { seed?: number }) {
-  const ref = useRef<SVGPathElement>(null)
-  const make = (amp: number) => {
-    let d = 'M0 18 L0 10 '
-    const n = 9
-    for (let i = 1; i <= n; i++) {
-      const x = (i / n) * 100
-      const y = 10 - amp * (0.5 + 0.5 * Math.sin(i * 1.7 + seed * 2.3))
-      d += `Q ${x - 100 / n / 2} ${y - amp * 0.6} ${x} ${y} `
-    }
-    return d + 'L100 18 Z'
-  }
-  useEffect(() => {
-    const path = ref.current
-    const host = path?.closest('.frost')
-    if (!path || !host) return
-    const on = () => path.setAttribute('d', make(7))
-    const off = () => path.setAttribute('d', make(3.5))
-    host.addEventListener('mouseenter', on)
-    host.addEventListener('mouseleave', off)
-    return () => {
-      host.removeEventListener('mouseenter', on)
-      host.removeEventListener('mouseleave', off)
-    }
-  })
-  return (
-    <svg className="snowcap" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden>
-      <path ref={ref} d={make(3.5)} />
-    </svg>
-  )
-}
-
 /** Reveal on scroll into view. */
 export function useInView<T extends Element>(opts: IntersectionObserverInit = { threshold: 0.2 }) {
   const ref = useRef<T>(null)
@@ -137,10 +104,10 @@ export function Magnetic({ to, href, onClick, children, variant = '', className 
 
 export const Arrow = () => <span className="arrow" aria-hidden>→</span>
 
-export function PageHero({ kicker, title, lead }: { kicker: string; title: string; lead?: ReactNode }) {
+/** `kicker` is accepted for older call sites but no longer rendered: the title carries the page. */
+export function PageHero({ title, lead }: { kicker?: string; title: string; lead?: ReactNode }) {
   return (
     <header className="page-hero container">
-      <p className="eyebrow">{kicker}</p>
       <SplitText as="h1" className="display display--wide" text={title} />
       {lead && <Reveal delay={200}><p className="lead">{lead}</p></Reveal>}
     </header>

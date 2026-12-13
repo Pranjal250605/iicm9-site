@@ -12,13 +12,12 @@ export default function Venues() {
               <div className="photo"><img src={v.image} alt={v.name} loading="lazy" /></div>
               <div className="tile__cap">
                 <h3>{v.name}</h3>
-                <span>{String(i + 1).padStart(2, '0')}</span>
               </div>
             </Reveal>
           ))}
         </div>
         <Reveal style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--line)' }}>
-          <p className="eyebrow">Additional venues, if needed</p>
+          <h2 className="subhead">Additional venues, if needed</h2>
           <div className="filters" style={{ margin: '16px 0 0' }}>
             {extraVenues.map((v) => <span className="chip" key={v}>{v}</span>)}
           </div>

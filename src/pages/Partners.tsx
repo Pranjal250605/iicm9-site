@@ -23,7 +23,6 @@ export default function Partners() {
         <section className="section" style={{ paddingBottom: 0 }}>
           <div className="section-head">
             <div>
-              <p className="eyebrow">Previous editions</p>
               <SplitText as="h2" className="display" text="Past sponsors" />
             </div>
             <Magnetic href={`mailto:${site.email}?subject=Partnering%20with%20IICM%209.0`}>Partner with us <Arrow /></Magnetic>

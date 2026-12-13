@@ -21,9 +21,9 @@ export default function CupModal({ cup, onClose }: { cup: Cup; onClose: () => vo
   return createPortal(
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="cup-title">
       <div className="modal__scrim" onClick={onClose} />
-      <div className="modal__card frost" data-lenis-prevent>
+      <div className="modal__card frost" data-lenis-prevent style={{ '--cat': `var(--cat-${cup.category.toLowerCase()})` } as CSSProperties}>
         <button ref={closeRef} className="modal__close" onClick={onClose} aria-label="Close">×</button>
-        <p className="eyebrow">Cup {String(n).padStart(2, '0')} of 13 · {cup.category} · {cup.points} points</p>
+        <p className="cup-card__meta"><span>{cup.category}</span> Cup {n} of 13 · {cup.points} points</p>
         <h2 id="cup-title" className="display">{cup.name}</h2>
         <ul className="ev-list">
           {cup.events.map((e, i) => (

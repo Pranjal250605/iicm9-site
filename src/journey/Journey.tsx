@@ -3,16 +3,17 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { cups, totalEvents } from '../data/cups'
 import { nights } from '../data/nights'
-import { about, fee, site, stats } from '../data/site'
+import { about, fee, site } from '../data/site'
 import Countdown from '../components/Countdown'
-import { Arrow, Magnetic, SnowCap, Snowflake } from '../components/ui'
+import { Arrow, Magnetic, Snowflake } from '../components/ui'
 import Ambience from '../fx/Ambience'
 import { clamp, isMobile, prefersReducedMotion, scrollToY, smoothstep, webglAvailable, window4 } from '../lib/motion'
 import { CHAPTERS, cupIndexAt, cupProgress, journey, type ChapterKey } from './store'
 
 const Scene = lazy(() => import('../three/Scene'))
 
-const TRACK_VH = 1100
+// ~30% shorter walk than before: each cup now gets about a fifth of a screen of scroll
+const TRACK_VH = 780
 
 function useModelUrl(enabled: boolean) {
   const [state, setState] = useState<{ url: string | null; pct: number }>({ url: null, pct: 0 })
@@ -51,29 +52,6 @@ function useModelUrl(enabled: boolean) {
     }
   }, [enabled])
   return state
-}
-
-function Stat({ value, suffix, label, play }: { value: number; suffix: string; label: string; play: boolean }) {
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (!play) return
-    let raf = 0
-    const t0 = performance.now()
-    const tick = (t: number) => {
-      const k = clamp((t - t0) / 1400)
-      setN(Math.round(value * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [play, value])
-  return (
-    <div className="stat frost">
-      <SnowCap seed={value} />
-      <div className="stat__value">{n}<span>{suffix}</span></div>
-      <div className="stat__label">{label}</div>
-    </div>
-  )
 }
 
 export default function Journey() {
@@ -217,6 +195,20 @@ export default function Journey() {
     scrollToY(top + p * (el.offsetHeight - window.innerHeight) + 2)
   }, [])
 
+  // jump past the 3D walk to the plain sections below it
+  const skipJourney = useCallback(() => {
+    const el = document.getElementById('after-journey')
+    if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - 20)
+  }, [])
+
+  // keep the active cup visible in the phone's horizontal cup strip
+  const railRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const rail = railRef.current
+    const btn = rail?.querySelector<HTMLElement>('.is-active')
+    if (rail && btn && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: btn.offsetLeft - rail.clientWidth / 2 + btn.offsetWidth / 2, behavior: 'smooth' })
+  }, [cup])
+
   const onReady = useCallback(() => setReady(true), [])
   const c = cups[cup]
   const pct = ready ? 1 : model.pct
@@ -242,31 +234,33 @@ export default function Journey() {
 
         {/* 0 · hero */}
         <section ref={set('hero')} className={`chapter hero ${live === 'hero' ? 'is-live' : ''}`} aria-label="Inter IIT Cultural Meet 9.0">
-          <p className="eyebrow">IIT Mandi · Ninth edition</p>
           <h1 className="display display--wide hero__title" data-drift="-160" data-drift-from="0">
             Inter IIT<br />Cult Meet<br /><span className="accent">9.0</span>
           </h1>
           <div className="hero__foot">
             <div className="hero__when">
-              <span className="rule" />
+              <span className="weave" aria-hidden />
               <p className="hero__date">{site.datesShort}</p>
-              <p className="hero__place">IIT Mandi, Kamand, Himachal Pradesh</p>
-            </div>
-            <div className="hero__count">
-              <p className="eyebrow">Begins in</p>
+              <p className="hero__place">Ninth edition · IIT Mandi, Kamand, Himachal Pradesh</p>
               <Countdown to={site.startsAt} />
             </div>
+            <div className="hero__actions">
+              <Magnetic to="/rulebook" variant="ember">Read the rulebook <Arrow /></Magnetic>
+              <Magnetic to="/schedule" variant="ghost">Schedule</Magnetic>
+            </div>
           </div>
-          <button className="scroll-cue" onClick={() => goTo(0.12)} aria-label="Scroll down">
-            Scroll
-            <span className="scroll-cue__line" />
-          </button>
+          <div className="hero__cues">
+            <button className="scroll-cue" onClick={() => goTo(0.12)}>
+              Walk through the village
+              <span className="scroll-cue__line" aria-hidden />
+            </button>
+            <button className="skip-cue" onClick={skipJourney}>Skip to venues and contact</button>
+          </div>
         </section>
 
         {/* 1 · intro */}
         <section ref={set('intro')} className={`chapter chapter--split ${live === 'intro' ? 'is-live' : ''}`} aria-label="About">
           <div className="chapter__panel frost" data-drift="90">
-            <p className="eyebrow">About the meet</p>
             <h2 className="display">IIT Mandi hosts the meet for the first time</h2>
             <div className="prose">
               <p>{about.body[0]}</p>
@@ -277,28 +271,26 @@ export default function Journey() {
 
         {/* 2 · gate */}
         <section ref={set('gate')} className={`chapter chapter--gate ${live === 'gate' ? 'is-live' : ''}`} aria-label="At a glance">
-          <div className="stats-row">
-            {stats.map((s, i) => <div key={s.label} data-drift={40 + i * 35}><Stat {...s} play={live === 'gate'} /></div>)}
-          </div>
+          <p className="gate-line" data-drift="70">
+            Twenty-three IITs. Fifty events in thirteen cups.<br />Five days in Kamand.
+          </p>
         </section>
 
         {/* 3 · the cups street */}
         <section ref={set('cups')} className={`chapter chapter--cups ${live === 'cups' ? 'is-live' : ''}`} aria-label="The 13 cups" style={{ paddingTop: 'var(--nav-h)' }}>
           <div className="cups-head" data-drift="70">
-            <p className="eyebrow">Events</p>
             <h2 className="display">13 cups, {totalEvents} events</h2>
+            <button className="skip-cue" onClick={skipJourney}>Skip ahead</button>
           </div>
-          <article className="cup-card frost" key={c.slug}>
-            <SnowCap seed={cup + 1} />
+          <article className="cup-card frost" key={c.slug} style={{ '--cat': `var(--cat-${c.category.toLowerCase()})` } as CSSProperties}>
             <div className="cup-card__swap">
-              <p className="eyebrow">Cup {String(cup + 1).padStart(2, '0')} of 13 · {c.points} points</p>
+              <p className="cup-card__meta"><span>{c.category}</span> Cup {cup + 1} of 13 · {c.points} points</p>
               <h3 className="display">{c.name}</h3>
-              <ul>{c.events.map((e, i) => <li key={e.name}>{e.name}<span>{String(i + 1).padStart(2, '0')}</span></li>)}</ul>
               <p className="cup-card__count">{c.events.map((e) => e.name).join(' · ')}</p>
               <Magnetic to={`/events#${c.slug}`} variant="sm">Event details <Arrow /></Magnetic>
             </div>
           </article>
-          <nav className="cup-rail" aria-label="Jump to cup">
+          <nav className="cup-rail" aria-label="Jump to cup" ref={railRef}>
             {cups.map((x, i) => (
               <button key={x.slug} className={i === cup ? 'is-active' : ''} onClick={() => goTo(cupProgress(i))} aria-label={`Go to ${x.name}`}>
                 {x.short}
@@ -310,17 +302,15 @@ export default function Journey() {
         {/* 4 · nights at the square */}
         <section ref={set('nights')} className={`chapter chapter--nights ${live === 'nights' ? 'is-live' : ''}`} aria-label="Pro nights">
           <div className="head" ref={nightsHeadRef}>
-            <p className="eyebrow">Pro nights and more</p>
             <h2 className="display">What to look forward to</h2>
           </div>
           <div className="nights" ref={nightsRef}>
-            {nights.map((n, i) => (
+            {nights.map((n) => (
               <div className="night-wrap" key={n.name}>
               <article className="night frost frost--hover">
                 <div className="photo"><img src={n.image} alt={n.name} loading="lazy" /></div>
                 <div className="night__body">
                   <h3>{n.name}</h3>
-                  <span>{String(i + 1).padStart(2, '0')}</span>
                 </div>
               </article>
               </div>
@@ -330,8 +320,8 @@ export default function Journey() {
 
         {/* 5 · finale */}
         <section ref={set('finale')} className={`chapter chapter--finale ${live === 'finale' ? 'is-live' : ''}`} aria-label="Registration">
-          <p className="eyebrow">See you in Kamand</p>
           <h2 className="display display--wide" data-drift="110">25–29<br />December</h2>
+          <p className="finale__line" data-drift="80">See you in Kamand.</p>
           <div className="fee-card frost" data-drift="60">
             <div>
               <div className="fee-card__amt">{fee.amount}</div>
@@ -342,8 +332,8 @@ export default function Journey() {
             </p>
           </div>
           <div className="finale__row" data-drift="40">
-            <Magnetic to="/schedule" variant="ember">Schedule <Arrow /></Magnetic>
-            <Magnetic to="/rulebook" variant="ghost">Rulebook</Magnetic>
+            <Magnetic to="/rulebook" variant="ember">Read the rulebook <Arrow /></Magnetic>
+            <Magnetic to="/schedule" variant="ghost">Schedule</Magnetic>
             <Magnetic to="/contact" variant="ghost">Contact</Magnetic>
           </div>
         </section>

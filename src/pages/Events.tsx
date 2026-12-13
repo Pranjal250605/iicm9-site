@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { cupCategories, cups, totalEvents, totalPoints } from '../data/cups'
 import CupModal from '../components/CupModal'
-import { PageHero, Reveal, SnowCap } from '../components/ui'
+import { PageHero, Reveal } from '../components/ui'
 
 export default function Events() {
   const { hash } = useLocation()
@@ -36,10 +36,10 @@ export default function Events() {
               <button
                 id={`cup-${c.slug}`}
                 className="cup-tile frost frost--hover"
+                style={{ '--cat': `var(--cat-${c.category.toLowerCase()})` } as CSSProperties}
                 onClick={() => navigate({ hash: c.slug }, { replace: true })}
                 aria-haspopup="dialog"
               >
-                <SnowCap seed={i + 1} />
                 <span className="cup-tile__top">
                   <span>{String(cups.indexOf(c) + 1).padStart(2, '0')}</span>
                   <span>{c.category}</span>

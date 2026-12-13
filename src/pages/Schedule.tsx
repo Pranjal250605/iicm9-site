@@ -7,11 +7,12 @@ export default function Schedule() {
   const [tag, setTag] = useState<ScheduleTag | 'All'>('All')
   const d = schedule[day]
   const slots = d.slots.filter((s) => tag === 'All' || s.tag === tag)
+  // until the events team publishes times, hide the time column instead of a stack of "TBA"
+  const untimed = schedule.every((x) => x.slots.every((s) => s.time === 'TBA'))
   return (
     <div className="page">
-      <PageHero kicker="Schedule" title="Schedule" lead="The meet runs from 25 to 29 December 2026. Timings and venues will be added as they are finalised." />
+      <PageHero kicker="Schedule" title="Schedule" lead="25 to 29 December 2026. This is a tentative outline: timings and venues will appear here as they are confirmed." />
       <div className="container">
-        <p className="notice">Tentative outline, subject to change.</p>
         <div className="days" role="tablist" aria-label="Day">
           <span className="days__ind" style={{ width: `calc((100% - 12px - 24px) / 5)`, transform: `translateX(calc(${day} * (100% + 6px)))` }} aria-hidden />
           {schedule.map((x, i) => (
@@ -30,14 +31,14 @@ export default function Schedule() {
           <h2>{d.theme}</h2>
           <span className="muted">{d.weekday}, {d.date} 2026</span>
         </div>
-        <div className="timeline" key={`${day}-${tag}`}>
+        <div className={`timeline ${untimed ? 'timeline--untimed' : ''}`} key={`${day}-${tag}`}>
           {slots.length === 0 && <p className="muted" style={{ padding: '20px 4px' }}>No {tag.toLowerCase()} slots on this day yet.</p>}
           {slots.map((s, i) => (
             <article className="slot" key={s.title} style={{ '--i': i } as CSSProperties}>
-              <div className="slot__time">{s.time}</div>
+              {!untimed && <div className="slot__time">{s.time === 'TBA' ? '·' : s.time}</div>}
               <div>
                 <h3>{s.title}</h3>
-                <p>Venue: {s.venue}</p>
+                {s.venue !== 'TBA' && <p>{s.venue}</p>}
               </div>
               <span className="tag" data-tag={s.tag}>{s.tag}</span>
             </article>

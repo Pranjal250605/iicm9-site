@@ -4,10 +4,11 @@ import { contacts, nav, site } from '../data/site'
 export default function Footer() {
   return (
     <footer className="footer">
+      <span className="weave weave--full" aria-hidden />
       <div className="container">
         <div className="footer__grid">
           <div>
-            <h4>Inter IIT Cultural Meet 9.0</h4>
+            <h4 className="footer__title"><img src="/images/iicm9-crest-192.png" alt="" width="40" height="40" />Inter IIT Cultural Meet 9.0</h4>
             <p className="muted" style={{ margin: 0, maxWidth: 340 }}>
               Hosted by IIT Mandi, {site.location}. {site.dates}.
             </p>
@@ -28,9 +29,6 @@ export default function Footer() {
               {site.socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a></li>)}
             </ul>
           </div>
-        </div>
-        <div className="footer__big" aria-hidden>
-          {'IICM 9.0'.split('').map((c, i) => <span key={i}>{c}</span>)}
         </div>
         <div className="footer__bottom">
           <span>© 2026 IICM 9.0 Organising Committee, IIT Mandi</span>

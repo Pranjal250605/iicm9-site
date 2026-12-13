@@ -30,7 +30,6 @@ export default function Rulebook() {
 
         <div className="section-head" style={{ marginTop: 56 }}>
           <div>
-            <p className="eyebrow">By cup</p>
             <h2 className="display">13 cups, {totalPoints.toLocaleString("en-IN")} points</h2>
           </div>
         </div>

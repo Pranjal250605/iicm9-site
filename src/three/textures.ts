@@ -92,7 +92,7 @@ export function stageScreen() {
   ctx.fillRect(0, 0, 1024, 440)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillStyle = '#e8664f'
+  ctx.fillStyle = '#e46d96'
   ctx.font = SERIF.replace('{s}', '52')
   ctx.fillText('Inter IIT Cultural Meet', 512, 110)
   ctx.fillStyle = '#ffffff'

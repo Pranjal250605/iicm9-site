@@ -2,8 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes, useLocation, type Location } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import SnowCursor from './fx/SnowCursor'
-import AmbientSnow from './fx/AmbientSnow'
 import PageTransition from './fx/PageTransition'
 import { scrollToTop, startLenis } from './lib/motion'
 import Home from './pages/Home'
@@ -53,7 +51,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Nav />
-      {!isHome && <AmbientSnow />}
+      {!isHome && <div className="page-glow" aria-hidden />}
       <main id="main" className={isHome ? 'main main--home' : 'main'}>
         <Suspense fallback={<div className="page-fallback" />}>
           <Routes location={shown}>
@@ -71,7 +69,6 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
-      <SnowCursor />
       <PageTransition phase={phase} />
     </>
   )

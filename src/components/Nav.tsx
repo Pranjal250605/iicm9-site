@@ -49,19 +49,20 @@ export default function Nav() {
   return (
     <>
       <nav className={`nav ${hidden && !open ? 'is-hidden' : ''} ${solid ? 'is-solid' : ''}`} aria-label="Primary">
-        <NavLights />
+        {pathname === '/' && <NavLights />}
         <Link to="/" className="nav__brand" aria-label="IICM 9.0 home">
           <span className="nav__logo"><img src="/images/iicm9-crest-192.png" alt="" width="44" height="44" /></span>
           <span className="nav__name">IICM 9.0<small>IIT MANDI · {site.datesShort}</small></span>
         </Link>
         <div className="nav__links" ref={linksRef} onMouseLeave={() => movePill(null)}>
           <span className="nav__pill" ref={pillRef} />
-          {nav.map((n) => (
+          {nav.filter((n) => n.to !== '/rulebook').map((n) => (
             <NavLink key={n.to} to={n.to} className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`} onMouseEnter={(e) => movePill(e.currentTarget)}>
               {n.label}
             </NavLink>
           ))}
         </div>
+        <Link to="/rulebook" className="btn btn--ember btn--sm nav__cta">Rulebook</Link>
         <button className={`nav__burger ${open ? 'is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span /><span />
         </button>

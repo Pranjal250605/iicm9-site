@@ -10,12 +10,9 @@ export default function Home() {
     <>
       <Journey />
 
-      <section className="section" style={{ paddingBottom: 40 }}>
+      <section className="section" id="after-journey" style={{ paddingBottom: 40 }}>
         <div className="container section-head">
-          <div>
-            <p className="eyebrow">Kamand campus</p>
-            <SplitText as="h2" className="display" text="Venues" />
-          </div>
+          <SplitText as="h2" className="display" text="Venues on the Kamand campus" />
           <Magnetic to="/venues" variant="ghost">All venues <Arrow /></Magnetic>
         </div>
         <div className="venue-strip">
@@ -23,7 +20,7 @@ export default function Home() {
             <Reveal key={v.name} delay={i * 60}>
               <Link to="/venues" className="tile">
                 <div className="photo" style={{ aspectRatio: '4 / 5' }}><img src={v.image} alt={v.name} loading="lazy" /></div>
-                <div className="tile__cap"><h3>{v.name}</h3><span>{String(i + 1).padStart(2, '0')}</span></div>
+                <div className="tile__cap"><h3>{v.name}</h3></div>
               </Link>
             </Reveal>
           ))}
@@ -31,34 +28,30 @@ export default function Home() {
       </section>
 
       <section className="section" style={{ paddingTop: 40 }}>
-        <div className="container section-head">
-          <div>
-            <p className="eyebrow">Previous editions</p>
-            <SplitText as="h2" className="display" text="Past sponsors" />
+        <div className="container">
+          <div className="section-head">
+            <SplitText as="h2" className="display" text="Sponsors of past editions" />
+            <Magnetic to="/partners" variant="ghost">Partner with us <Arrow /></Magnetic>
           </div>
-          <Magnetic to="/partners" variant="ghost">Partner with us <Arrow /></Magnetic>
-        </div>
-        <div className="marquee" aria-label="Previous sponsors">
-          <div className="marquee__track">
-            {[...previousSponsors, ...previousSponsors].map((s, i) => <span className="marquee__item" key={i} aria-hidden={i >= previousSponsors.length}>{s}</span>)}
-          </div>
+          <Reveal as="ul" className="sponsor-roll" aria-label="Previous sponsors">
+            {previousSponsors.map((s) => <li key={s}>{s}</li>)}
+          </Reveal>
         </div>
       </section>
 
       <section className="section">
-        <div className="container cta-band">
-          <Reveal className="cta-band__main frost">
-            <p className="eyebrow">Contact</p>
-            <h2 className="display">Get in touch</h2>
-            <p className="muted" style={{ margin: '0 0 24px', maxWidth: '46ch' }}>
-              Email <a href={`mailto:${site.email}`} style={{ color: 'var(--snow)', textDecoration: 'underline' }}>{site.email}</a> or call {contacts.map((c) => c.name).join(', ')}.
-            </p>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Magnetic to="/contact">Contact details <Arrow /></Magnetic>
-              <Magnetic href={`mailto:${site.email}`} variant="ghost">Email us</Magnetic>
-            </div>
+        <div className="container write-to-us">
+          <Reveal>
+            <SplitText as="h2" className="display" text="Write to us" />
+            <a className="write-to-us__mail" href={`mailto:${site.email}`}>{site.email}</a>
+            <p className="muted write-to-us__note">Contingent registration, events, accommodation, sponsorship or press. Or call a coordinator:</p>
+            <ul className="write-to-us__people">
+              {contacts.map((c) => (
+                <li key={c.name}><a href={`tel:${c.phone.replace(/\s/g, '')}`}><b>{c.name}</b><span>{c.phone}</span></a></li>
+              ))}
+            </ul>
           </Reveal>
-          <Reveal delay={120} className="photo">
+          <Reveal delay={120} className="photo write-to-us__photo">
             <img src="/images/campus-snow-street.webp" alt="IIT Mandi campus after snowfall" loading="lazy" />
           </Reveal>
         </div>

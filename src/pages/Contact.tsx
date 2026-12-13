@@ -15,7 +15,6 @@ export default function Contact() {
       <PageHero kicker="Contact" title="Contact" lead="For contingent queries, sponsorships and press, email us or call one of the coordinators below." />
       <div className="container contact-grid">
         <Reveal className="mail-card frost">
-          <p className="eyebrow">Email</p>
           <a className="big" href={`mailto:${site.email}`}>{site.email}</a>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Magnetic href={`mailto:${site.email}`}>Send an email <Arrow /></Magnetic>
