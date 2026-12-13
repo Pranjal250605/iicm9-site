@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
-import { days, dayOf, slots, deadlines, scheduleNotes, type Slot, type Deadline } from '../data/schedule'
+import { Link, useSearchParams } from 'react-router-dom'
+import { scheduleNotes } from '../data/schedule'
+import { clock, days, dayOf, deadlines, deadlineWhen, FEST_END, nowHour, nowMs, rooms, slots, venueKey, type Deadline, type Slot } from '../lib/schedule'
 import { cups, type Cup } from '../data/cups'
 import { PageHero } from '../components/ui'
 
@@ -9,31 +10,9 @@ const CATS: Cat[] = ['Performing', 'Literary', 'Visual', 'Lifestyle']
 const cupBy = new Map(cups.map((c) => [c.slug, c]))
 const catVar = (c?: Cup) => (c ? `var(--cat-${c.category.toLowerCase()})` : 'var(--glacier)')
 
-// hours are counted from 00:00 IST on 25 Dec; this is that instant in UTC
-const T0 = Date.UTC(2026, 11, 24, 18, 30)
-const nowHour = () => (Date.now() - T0) / 3_600_000
-
 // each day's track runs 7 am → 4 am the next morning
 const TRACK_FROM = 7
 const TRACK_SPAN = 21
-
-function clock(h: number) {
-  const x = ((h % 24) + 24) % 24
-  if (x === 0) return 'midnight'
-  if (x === 12) return 'noon'
-  return x < 12 ? `${x} am` : `${x - 12} pm`
-}
-
-/** "A10 (10 rooms), A11-1B, A13-2A/2B/2C" */
-function rooms(venues: string[]) {
-  if (venues.length <= 2) return venues.join(' & ')
-  const groups = new Map<string, string[]>()
-  venues.forEach((v) => {
-    const [b, r] = v.split('-')
-    groups.set(b, [...(groups.get(b) ?? []), r])
-  })
-  return [...groups].map(([b, rs]) => (rs.length === 1 ? `${b}-${rs[0]}` : rs.length <= 3 ? `${b}-${rs.join('/')}` : `${b} (${rs.length} rooms)`)).join(', ')
-}
 
 function matches(s: Slot, q: string) {
   if (!q) return true
@@ -41,20 +20,22 @@ function matches(s: Slot, q: string) {
   return [s.title, s.event, c?.name, c?.short, ...s.venues].some((t) => t?.toLowerCase().includes(q))
 }
 
-const fmtDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
-const fmtTime = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })
-
 export default function Schedule() {
   const [now, setNow] = useState(nowHour)
   useEffect(() => {
     const t = window.setInterval(() => setNow(nowHour()), 60_000)
     return () => window.clearInterval(t)
   }, [])
-  const live = now >= 0 && now < 124
-  const [day, setDay] = useState(() => (live ? Math.min(4, dayOf(Math.floor(now))) : 0))
+  const [params] = useSearchParams()
+  const live = now >= 0 && now < FEST_END
+  const [day, setDay] = useState(() => {
+    const p = Number(params.get('day'))
+    if (params.has('day') && p >= 0 && p <= 4) return Math.floor(p)
+    return live ? Math.min(4, dayOf(Math.floor(now))) : 0
+  })
   const [cat, setCat] = useState<Cat | 'All'>('All')
   const [practice, setPractice] = useState(true)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => params.get('q') ?? '')
   const q = query.trim().toLowerCase()
 
   const visible = useMemo(
@@ -180,9 +161,9 @@ export default function Schedule() {
                   </p>
                   {s.note && <p className="slot__note">{s.note}</p>}
                 </div>
-                <div className="slot__venue" title={s.venues.length > 2 ? s.venues.join(', ') : undefined}>
+                <Link to={`/venues#${venueKey(s.venues[0])}`} className="slot__venue" title={s.venues.length > 2 ? s.venues.join(', ') : 'Where this is'}>
                   {rooms(s.venues)}
-                </div>
+                </Link>
                 <div className="slot__track" aria-hidden>
                   <span style={{ left: `${((s.start - base - TRACK_FROM) / TRACK_SPAN) * 100}%`, width: `${((s.end - s.start) / TRACK_SPAN) * 100}%` }} />
                 </div>
@@ -198,7 +179,7 @@ export default function Schedule() {
 }
 
 function Deadlines() {
-  const now = Date.now()
+  const now = nowMs()
   const sorted = [...deadlines].sort((a, b) => (a.at ? Date.parse(a.at) : Infinity) - (b.at ? Date.parse(b.at) : Infinity))
   const next = sorted.find((x) => x.at && Date.parse(x.at) > now)
   const isPast = (x: Deadline) => !!x.at && Date.parse(x.at) <= now
@@ -209,11 +190,11 @@ function Deadlines() {
     const t = x.at ? Date.parse(x.at) : undefined
     const done = isPast(x)
     const status = t === undefined ? 'Date to come' : done ? (/submission/i.test(x.what) ? 'Closed' : 'Out') : x === next ? 'Next up' : ''
-    const when = x.when === 'date only' ? '' : x.when ?? (t !== undefined ? fmtTime.format(t).replace(':00', '').toLowerCase() : '')
+    const { date, time: when } = deadlineWhen(x)
     return (
       <li key={`${x.event}-${x.what}`} className={`dl ${done ? 'is-past' : ''} ${x === next ? 'is-next' : ''}`} style={{ '--cat': catVar(c) } as CSSProperties}>
         <span className="dl__date">
-          <b>{t !== undefined ? fmtDate.format(t) : '—'}</b>
+          <b>{date || '—'}</b>
           {when && <small>{when}</small>}
         </span>
         <span className="dl__what">

@@ -1,10 +1,11 @@
 import { extraVenues, venues } from '../data/venues'
 import { PageHero, Reveal } from '../components/ui'
+import RoomDirectory from '../components/RoomDirectory'
 
 export default function Venues() {
   return (
     <div className="page">
-      <PageHero kicker="Venues" title="Venues" lead="Spaces on the Kamand campus that will host IICM 9.0 events. Room-by-room allocation for every event is on the Schedule page." />
+      <PageHero kicker="Venues" title="Venues" lead="Spaces on the Kamand campus that will host IICM 9.0 events, and below them every room the schedule uses, with what is on in it each day." />
       <div className="container">
         <div className="venues-grid">
           {venues.map((v, i) => (
@@ -22,6 +23,7 @@ export default function Venues() {
             {extraVenues.map((v) => <span className="chip" key={v}>{v}</span>)}
           </div>
         </Reveal>
+        <RoomDirectory />
       </div>
     </div>
   )

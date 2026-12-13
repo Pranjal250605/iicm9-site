@@ -38,11 +38,11 @@ export function useInView<T extends Element>(opts: IntersectionObserverInit = { 
   return [ref, inView] as const
 }
 
-export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', style }: { children: ReactNode; delay?: number; as?: ElementType; className?: string; style?: CSSProperties }) {
+export function Reveal({ children, delay = 0, as: Tag = 'div', className = '', style, id }: { children: ReactNode; delay?: number; as?: ElementType; className?: string; style?: CSSProperties; id?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>()
   const T = Tag as 'div'
   return (
-    <T ref={ref} className={`reveal ${inView ? 'is-in' : ''} ${className}`} style={{ ...style, '--d': `${delay}ms` } as CSSProperties}>
+    <T ref={ref} id={id} className={`reveal ${inView ? 'is-in' : ''} ${className}`} style={{ ...style, '--d': `${delay}ms` } as CSSProperties}>
       {children}
     </T>
   )

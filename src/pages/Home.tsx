@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Journey from '../journey/Journey'
+import NowStrip from '../components/NowStrip'
 import { venues } from '../data/venues'
 import { previousSponsors } from '../data/sponsors'
 import { contacts, site } from '../data/site'
@@ -9,6 +10,7 @@ export default function Home() {
   return (
     <>
       <Journey />
+      <NowStrip />
 
       <section className="section" id="after-journey" style={{ paddingBottom: 40 }}>
         <div className="container section-head">
