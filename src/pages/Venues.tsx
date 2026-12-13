@@ -4,7 +4,7 @@ import { PageHero, Reveal } from '../components/ui'
 export default function Venues() {
   return (
     <div className="page">
-      <PageHero kicker="Venues" title="Venues" lead="Spaces on the Kamand campus that will host IICM 9.0 events. Event-wise venue allocation will be shared with the schedule." />
+      <PageHero kicker="Venues" title="Venues" lead="Spaces on the Kamand campus that will host IICM 9.0 events. Room-by-room allocation for every event is on the Schedule page." />
       <div className="container">
         <div className="venues-grid">
           {venues.map((v, i) => (
