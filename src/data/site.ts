@@ -54,7 +54,6 @@ export const convener = [
 ]
 
 export const contacts = [
-  { name: 'Pranjal Rai', phone: '+91 98210 44361' },
   { name: 'Ayan Garg', phone: '+91 77568 37945' },
   { name: 'Hardik Malik', phone: '+91 98702 10462' },
 ]
